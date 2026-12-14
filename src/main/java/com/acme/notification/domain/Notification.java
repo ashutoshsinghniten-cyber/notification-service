@@ -32,7 +32,7 @@ public class Notification {
     private String subject;
 
     @Lob
-    @Column(name = "body")
+    @Column(name = "body", columnDefinition = "TEXT")
     private String body;
 
     @Column(name = "status", nullable = false, length = 30)
