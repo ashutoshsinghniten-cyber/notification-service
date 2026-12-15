@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
  * The caller must provide a valid 'email' (API v1 contract).
  */
 public record SendNotificationRequest(
-        @NotNull Long customerId,
+        @NotNull Long custId,
         @NotBlank @Email String email,
         @NotBlank String subject,
         String body

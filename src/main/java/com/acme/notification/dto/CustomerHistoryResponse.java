@@ -7,6 +7,6 @@ public record CustomerHistoryResponse(
         String currentEmail,
         int totalNotifications,
         List<NotificationResponse> notifications
-        String user_name
+
 ) {
 }
