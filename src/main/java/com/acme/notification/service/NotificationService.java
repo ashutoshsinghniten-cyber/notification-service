@@ -30,10 +30,10 @@ public class NotificationService {
 
     @Transactional
     public NotificationResponse send(SendNotificationRequest request) {
-        log.info("Dispatching notification to {} (customerId={})", request.email(), request.custoId());
+        log.info("Dispatching notification to {} (customerId={})", request.email(), request.customerId());
 
         Notification notification = new Notification();
-        notification.setCustomerId(request.custoId());
+        notification.setCustomerId(request.customerId());
         notification.setRecipientEmail(request.email());
         notification.setChannel("EMAIL");
         notification.setSubject(request.subject());
@@ -41,7 +41,7 @@ public class NotificationService {
         notification.setStatus("SENT");
 
         Notification saved = repository.save(notification);
-        log.info("Notification id={} recorded for customerId={}", saved.getId(), request.custoId());
+        log.info("Notification id={} recorded for customerId={}", saved.getId(), request.customerId());
         return toResponse(saved);
     }
 
