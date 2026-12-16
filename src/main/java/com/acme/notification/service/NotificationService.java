@@ -33,7 +33,7 @@ public class NotificationService {
         log.info("Dispatching notification to {} (customerId={})", request.email(), request.custId());
 
         Notification notification = new Notification();
-        notification.setCustomerId(request.custId());
+        notification.setCustId(request.custId());
         notification.setRecipientEmail(request.email());
         notification.setChannel("EMAIL");
         notification.setSubject(request.subject());
@@ -73,7 +73,7 @@ public class NotificationService {
     private NotificationResponse toResponse(Notification n) {
         return new NotificationResponse(
                 n.getId(),
-                n.getCustomerId(),
+                n.getCustId(),
                 n.getRecipientEmail(),
                 n.getChannel(),
                 n.getSubject(),
