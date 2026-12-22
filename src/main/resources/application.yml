@@ -20,7 +20,7 @@ spring:
 
 clients:
   customer-service:
-    base-url: ${CUSTOMER_SERVICE_URL:http://localhost:8081}
+    base-url: ${CUSTOMER_SERVICE_URL:http://localhost:8085}
     connect-timeout-ms: 2000
     read-timeout-ms: 4000
 
